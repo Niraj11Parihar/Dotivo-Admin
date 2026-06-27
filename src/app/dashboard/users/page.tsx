@@ -34,7 +34,7 @@ export default function UsersPage() {
         return;
       }
       
-      const res = await fetch("http://localhost:3000/admin/users", {
+      const res = await fetch("https://dotivo-be.onrender.com/admin/users", {
         headers: {
           Authorization: `Bearer ${token}`
         }

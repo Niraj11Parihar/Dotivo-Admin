@@ -38,7 +38,7 @@ export default function AdminsPage() {
       const token = localStorage.getItem("admin_token");
       if (!token) return router.push("/login");
       
-      const res = await fetch("http://localhost:3000/admin/admins", {
+      const res = await fetch("https://dotivo-be.onrender.com/admin/admins", {
         headers: { Authorization: `Bearer ${token}` }
       });
       
@@ -59,7 +59,7 @@ export default function AdminsPage() {
     
     try {
       const token = localStorage.getItem("admin_token");
-      const res = await fetch("http://localhost:3000/admin/admins", {
+      const res = await fetch("https://dotivo-be.onrender.com/admin/admins", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

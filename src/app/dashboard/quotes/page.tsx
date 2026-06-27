@@ -14,7 +14,7 @@ export default function QuotesPage() {
   const fetchQuotes = async () => {
     try {
       const token = localStorage.getItem("admin_token");
-      const res = await fetch("http://localhost:3000/admin/quotes", {
+      const res = await fetch("https://dotivo-be.onrender.com/admin/quotes", {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {
@@ -36,7 +36,7 @@ export default function QuotesPage() {
     e.preventDefault();
     try {
       const token = localStorage.getItem("admin_token");
-      const res = await fetch("http://localhost:3000/admin/quotes", {
+      const res = await fetch("https://dotivo-be.onrender.com/admin/quotes", {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
@@ -57,7 +57,7 @@ export default function QuotesPage() {
     if (!confirm("Delete this quote?")) return;
     try {
       const token = localStorage.getItem("admin_token");
-      const res = await fetch(`http://localhost:3000/admin/quotes/${id}`, {
+      const res = await fetch(`https://dotivo-be.onrender.com/admin/quotes/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` }
       });
