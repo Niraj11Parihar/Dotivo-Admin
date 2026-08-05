@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Trash2 } from "lucide-react";
+import { API_BASE_URL } from "@/lib/api";
 
 export default function QuotesPage() {
   const [quotes, setQuotes] = useState([]);
@@ -14,7 +15,7 @@ export default function QuotesPage() {
   const fetchQuotes = async () => {
     try {
       const token = localStorage.getItem("admin_token");
-      const res = await fetch("https://dotivo-be.onrender.com/admin/quotes", {
+      const res = await fetch(`${API_BASE_URL}/admin/quotes`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {
@@ -36,7 +37,7 @@ export default function QuotesPage() {
     e.preventDefault();
     try {
       const token = localStorage.getItem("admin_token");
-      const res = await fetch("https://dotivo-be.onrender.com/admin/quotes", {
+      const res = await fetch(`${API_BASE_URL}/admin/quotes`, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
@@ -57,7 +58,7 @@ export default function QuotesPage() {
     if (!confirm("Delete this quote?")) return;
     try {
       const token = localStorage.getItem("admin_token");
-      const res = await fetch(`https://dotivo-be.onrender.com/admin/quotes/${id}`, {
+      const res = await fetch(`${API_BASE_URL}/admin/quotes/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` }
       });

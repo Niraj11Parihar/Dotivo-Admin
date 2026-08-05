@@ -6,6 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { API_BASE_URL } from "@/lib/api";
 
 interface User {
   _id: string;
@@ -34,7 +35,7 @@ export default function UsersPage() {
         return;
       }
       
-      const res = await fetch("https://dotivo-be.onrender.com/admin/users", {
+      const res = await fetch(`${API_BASE_URL}/admin/users`, {
         headers: {
           Authorization: `Bearer ${token}`
         }

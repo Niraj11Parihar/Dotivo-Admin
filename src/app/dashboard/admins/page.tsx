@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Loader2, Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { API_BASE_URL } from "@/lib/api";
 
 interface AdminUser {
   _id: string;
@@ -38,7 +39,7 @@ export default function AdminsPage() {
       const token = localStorage.getItem("admin_token");
       if (!token) return router.push("/login");
       
-      const res = await fetch("https://dotivo-be.onrender.com/admin/admins", {
+      const res = await fetch(`${API_BASE_URL}/admin/admins`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       
@@ -59,7 +60,7 @@ export default function AdminsPage() {
     
     try {
       const token = localStorage.getItem("admin_token");
-      const res = await fetch("https://dotivo-be.onrender.com/admin/admins", {
+      const res = await fetch(`${API_BASE_URL}/admin/admins`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
